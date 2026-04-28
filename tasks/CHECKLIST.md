@@ -10,17 +10,17 @@
 
 ## Minggu 2 - Setup Project Flutter
 
-- [ ] Project Flutter bisa running di device/emulator.
-- [ ] Dependency inti dipasang dan dijelaskan alasannya.
-- [ ] Struktur folder awal sesuai arsitektur target.
-- [ ] Aturan branch/commit disepakati dan dipakai.
-- [ ] LP1 selesai (screenshot running, dependency, struktur folder).
+- [✅] Project Flutter bisa running di device/emulator.
+- [✅] Dependency inti dipasang dan dijelaskan alasannya.
+- [✅] Struktur folder awal sesuai arsitektur target.
+- [✅] Aturan branch/commit disepakati dan dipakai.
+- [✅] LP1 selesai (screenshot running, dependency, struktur folder).
 
 ## Minggu 3 - UI Dasar Task dan Notes
 
-- [ ] UI list task selesai.
-- [ ] Form tambah task selesai.
-- [ ] Delete task sederhana berjalan.
+- [✅] UI list task selesai.
+- [✅] Form tambah task selesai.
+- [✅] Delete task sederhana berjalan.
 - [ ] Flow list-detail-form jelas.
 - [ ] LP2 selesai (flow CRUD UI, struktur widget, kendala/solusi).
 
