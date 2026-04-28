@@ -4,6 +4,7 @@ import '../cubit/task_cubit.dart';
 import '../cubit/task_state.dart';
 import 'task_form_page.dart';
 import 'task_detail_page.dart';
+import '../data/models/task_model.dart';
 
 class TaskListPage extends StatelessWidget {
   const TaskListPage({super.key});
@@ -90,27 +91,29 @@ class TaskListPage extends StatelessWidget {
                   child: ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                     title: Text(
-                      task["title"] ?? "",
+                      task.title,
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),
-                    subtitle: Text(task["detail"] ?? ""),
+                    subtitle: Text(task.description ?? ""),
                     trailing: IconButton(
                       icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-                      onPressed: () => context.read<TaskCubit>().deleteTask(index),
+                      onPressed: () => context.read<TaskCubit>().deleteTask(task.id!),
                     ),
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (_) => TaskDetailPage(
-                            title: task["title"] ?? "",
-                            detail: task["detail"] ?? "",
+                            title: task.title,
+                            detail: task.description ?? "",
                             index: index,
                           ),
                         ),
                       );
                     },
-                    onLongPress: () => _showEditDialog(context, index, task["title"] ?? "", task["detail"] ?? ""),
+                    onLongPress: () => _showEditDialog(
+                      context,
+                      task,),
                   ),
                 );
               },
@@ -148,9 +151,9 @@ class TaskListPage extends StatelessWidget {
     );
   }
 
-  void _showEditDialog(BuildContext context, int index, String title, String detail) {
-    final titleCtrl = TextEditingController(text: title);
-    final detailCtrl = TextEditingController(text: detail);
+  void _showEditDialog(BuildContext context, Task task) {
+    final titleCtrl = TextEditingController(text: task.title);
+    final detailCtrl = TextEditingController(text: task.description);
 
     showDialog(
       context: context,
@@ -168,8 +171,13 @@ class TaskListPage extends StatelessWidget {
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("Batal")),
           ElevatedButton(
             onPressed: () {
-              context.read<TaskCubit>().updateTask(index, titleCtrl.text, detailCtrl.text);
-              Navigator.pop(ctx);
+              context.read<TaskCubit>().updateTask(
+                Task(
+                  id: task.id,
+                  title: titleCtrl.text,
+                  description: detailCtrl.text,
+                  isCompleted: task.isCompleted,
+                ),);
             },
             child: const Text("Simpan"),
           ),

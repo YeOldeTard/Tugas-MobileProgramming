@@ -1,45 +1,41 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'task_state.dart';
+import '../data/models/task_model.dart';
+import '../data/datasources/task_local_datasource.dart';
+import '../data/repositories/task_repository.dart';
 
 class TaskCubit extends Cubit<TaskState> {
-  TaskCubit() : super(TaskInitial());
+  final TaskRepository repository;
 
-  List<Map<String, String>> taskList = [];
+  TaskCubit()
+      : repository = TaskRepository(TaskLocalDataSource()),
+        super(TaskInitial());
 
-  void loadTasks() async {
+  Future<void> loadTasks() async {
     emit(TaskLoading());
-    await Future.delayed(const Duration(seconds: 30));
 
     try {
-      emit(TaskLoaded(List.from(taskList)));
+      final tasks = await repository.getTasks();
+      emit(TaskLoaded(tasks));
     } catch (e) {
       emit(TaskError("Gagal load data"));
     }
   }
 
-  void addTask(String title, String detail) {
-    taskList.add({
-      "title": title,
-      "detail": detail,
-    });
-    emit(TaskLoaded(List.from(taskList)));
+  Future<void> addTask(String title, String detail) async {
+    await repository.addTask(
+      Task(title: title, description: detail),
+    );
+    await loadTasks();
   }
 
-  void updateTask(int index, String title, String detail) {
-    if (index >= 0 && index < taskList.length) {
-      taskList[index] = {
-        "title": title,
-        "detail": detail,
-      };
-      // Emit state baru dengan list yang baru agar UI me-render ulang
-      emit(TaskLoaded(List.from(taskList)));
-    }
+  Future<void> updateTask(Task task) async {
+    await repository.updateTask(task);
+    await loadTasks();
   }
 
-  void deleteTask(int index) {
-    if (index >= 0 && index < taskList.length) {
-      taskList.removeAt(index);
-      emit(TaskLoaded(List.from(taskList)));
-    }
+  Future<void> deleteTask(int id) async {
+    await repository.deleteTask(id);
+    await loadTasks();
   }
 }
