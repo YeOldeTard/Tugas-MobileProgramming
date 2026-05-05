@@ -44,7 +44,7 @@ Prototype awal selesai; sedang fokus membangun MVP yang hanya mencakup input tug
 1. Clone repository:
 
 ```bash
-git clone https://github.com/bri-anadi/autask.git
+git clone https://github.com/YeOldeTard/Tugas-MobileProgramming.git
 cd autask
 ```
 
