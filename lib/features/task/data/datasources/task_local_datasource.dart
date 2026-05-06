@@ -16,6 +16,51 @@ class TaskLocalDataSource {
     return result.map((e) => Task.fromMap(e)).toList();
   }
 
+  Future<List<Task>> getTasksByStatus(String status) async {
+    final db = await dbInstance.database;
+
+    final result = await db.query(
+      'tasks',
+      where: 'status = ?',
+      whereArgs: [status],
+    );
+
+    return result.map((e) => Task.fromMap(e)).toList();
+  }
+
+  Future<List<Task>> sortByDueDate() async {
+    final db = await dbInstance.database;
+
+    final result = await db.query(
+      'tasks',
+      orderBy: 'dueDate ASC',
+    );
+
+    return result.map((e) => Task.fromMap(e)).toList();
+  }
+
+  Future<List<Task>> sortByPriority() async {
+    final db = await dbInstance.database;
+
+    final result = await db.query(
+      'tasks',
+      orderBy: 'priority DESC',
+    );
+
+    return result.map((e) => Task.fromMap(e)).toList();
+  }
+
+  Future<int> updateStatus(int id, String status) async {
+    final db = await dbInstance.database;
+
+    return await db.update(
+      'tasks',
+      {'status': status},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
   Future<int> updateTask(Task task) async {
     final db = await dbInstance.database;
     return await db.update(

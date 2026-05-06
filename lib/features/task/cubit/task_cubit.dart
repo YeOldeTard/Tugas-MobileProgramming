@@ -22,9 +22,9 @@ class TaskCubit extends Cubit<TaskState> {
     }
   }
 
-  Future<void> addTask(String title, String detail) async {
+  Future<void> addTask(String title, String detail, String priority, String dueDate, String status) async {
     await repository.addTask(
-      Task(title: title, description: detail),
+      Task(title: title, description: detail, priority: priority, dueDate: dueDate, status: status),
     );
     await loadTasks();
   }

@@ -2,13 +2,19 @@ class Task {
   final int? id;
   final String title;
   final String? description;
-  final bool isCompleted;
+  final String? priority;
+  final String? dueDate;
+  final String? status;
+  
+  
 
   Task({
     this.id,
     required this.title,
     this.description,
-    this.isCompleted = false,
+    this.priority,
+    this.dueDate,
+    this.status,
   });
 
   Map<String, dynamic> toMap() {
@@ -16,7 +22,9 @@ class Task {
       'id': id,
       'title': title,
       'description': description,
-      'isCompleted': isCompleted ? 1 : 0,
+      'priority': priority,
+      'dueDate': dueDate,
+      'status': status,
     };
   }
 
@@ -25,7 +33,9 @@ class Task {
       id: map['id'],
       title: map['title'],
       description: map['description'],
-      isCompleted: map['isCompleted'] == 1,
+      priority: map['priority'],
+      dueDate: map['dueDate'],
+      status: map['status'],
     );
   }
 }
