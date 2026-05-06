@@ -15,7 +15,7 @@ class _TaskFormPageState extends State<TaskFormPage> {
   final TextEditingController dueDateController = TextEditingController();
 
   String priority = "Medium";
-  String status = "todo";
+  String status = "in_progress";
 
   @override
   Widget build(BuildContext context) {
@@ -89,10 +89,6 @@ class _TaskFormPageState extends State<TaskFormPage> {
                   border: OutlineInputBorder(),
                 ),
                 items: const [
-                  DropdownMenuItem(
-                    value: "todo",
-                    child: Text("Todo"),
-                  ),
                   DropdownMenuItem(
                     value: "in_progress",
                     child: Text("In Progress"),

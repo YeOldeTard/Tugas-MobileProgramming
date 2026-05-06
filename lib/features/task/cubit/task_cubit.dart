@@ -73,6 +73,13 @@ class TaskCubit extends Cubit<TaskState> {
     await loadTasks();
   }
 
+  Future<void> changeStatus(int id, String status) async {
+
+    await repository.updateStatus(id, status);
+
+    await loadTasks();
+  }
+
   Future<void> updateTask(Task task) async {
     await repository.updateTask(task);
     await loadTasks();

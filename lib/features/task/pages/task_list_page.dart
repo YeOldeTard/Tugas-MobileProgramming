@@ -86,18 +86,6 @@ class _TaskListPageState extends State<TaskListPage> {
               onPressed: () {
                 context
                     .read<TaskCubit>()
-                    .filterByStatus("todo");
-              },
-
-              child: const Text("Todo"),
-            ),
-
-            const SizedBox(width: 8),
-
-            ElevatedButton(
-              onPressed: () {
-                context
-                    .read<TaskCubit>()
                     .filterByStatus("in_progress");
               },
 
@@ -256,18 +244,48 @@ class _TaskListPageState extends State<TaskListPage> {
                       ],
                     ),
 
-                    trailing: IconButton(
-                      icon: const Icon(
-                        Icons.delete_outline,
-                        color: Colors.redAccent,
-                      ),
+                    trailing: PopupMenuButton<String>(
+                      onSelected: (value) {
+                        if (value == "delete"){
+                          context.read<TaskCubit>().deleteTask(task.id!);
+                          return;
+                        }
 
-                      onPressed: () {
-                        context
-                            .read<TaskCubit>()
-                            .deleteTask(task.id!);
+                        context.read<TaskCubit>().changeStatus(task.id!, value);
                       },
+
+                      itemBuilder: (context) => [
+                        const PopupMenuItem(
+                          value: "in_progress",
+                          child: Text("In Progress"),
+                        ),
+
+                        const PopupMenuItem(
+                          value: "done",
+                          child: Text("Done"),
+                        ),
+
+                        const PopupMenuDivider(),
+
+                        const PopupMenuItem(
+                          value: "delete",
+                          child: Text("Delete"),
+                        ),
+                      ],
                     ),
+
+                    // trailing: IconButton(
+                    //   icon: const Icon(
+                    //     Icons.delete_outline,
+                    //     color: Colors.redAccent,
+                    //   ),
+
+                    //   onPressed: () {
+                    //     context
+                    //         .read<TaskCubit>()
+                    //         .deleteTask(task.id!);
+                    //   },
+                    // ),
 
                     // DETAIL
                     onTap: () {
