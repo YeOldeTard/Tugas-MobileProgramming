@@ -42,10 +42,15 @@ class TaskLocalDataSource {
   Future<List<Task>> sortByPriority() async {
     final db = await dbInstance.database;
 
-    final result = await db.query(
-      'tasks',
-      orderBy: 'priority DESC',
-    );
+    final result = await db.rawQuery('''
+      SELECT * FROM tasks
+      ORDER BY 
+        CASE
+          WHEN priority = 'High' THEN 1
+          WHEN priority = 'Medium' THEN 2
+          WHEN priority = 'Low' THEN 3
+        END
+    ''');
 
     return result.map((e) => Task.fromMap(e)).toList();
   }

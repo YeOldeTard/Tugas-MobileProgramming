@@ -22,6 +22,28 @@ class TaskCubit extends Cubit<TaskState> {
     }
   }
 
+  Future<void> sortByPriority() async {
+    emit(TaskLoading());
+
+    try {
+      final tasks = await repository.sortByPriority();
+      emit(TaskLoaded(tasks));
+    } catch (e) {
+      emit(TaskError("Gagal sort priority"));
+    }
+  }
+
+  Future<void> sortByDueDate() async {
+    emit(TaskLoading());
+
+    try {
+      final tasks = await repository.sortByDueDate();
+      emit(TaskLoaded(tasks));
+    } catch (e) {
+      emit(TaskError("Gagal sort due date"));
+    }
+  }
+
   Future<void> addTask(String title, String detail, String priority, String dueDate, String status) async {
     await repository.addTask(
       Task(title: title, description: detail, priority: priority, dueDate: dueDate, status: status),

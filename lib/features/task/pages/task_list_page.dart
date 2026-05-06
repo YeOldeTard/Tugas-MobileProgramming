@@ -30,13 +30,31 @@ class _TaskListPageState extends State<TaskListPage> {
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
         title: const Text(
-          "My Workspace",
+          "My Task Tugas gw",
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
+
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.flag),
+
+            onPressed: (){
+              context.read<TaskCubit>().sortByPriority();
+            },
+          ),
+
+          IconButton(
+            icon: const Icon(Icons.calendar_today),
+
+            onPressed: (){
+              context.read<TaskCubit>().sortByDueDate();
+            },
+          ),
+        ],
       ),
 
       body: BlocConsumer<TaskCubit, TaskState>(
