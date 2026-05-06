@@ -57,7 +57,72 @@ class _TaskListPageState extends State<TaskListPage> {
         ],
       ),
 
-      body: BlocConsumer<TaskCubit, TaskState>(
+      body: Column(
+  children: [
+
+    // FILTER STATUS
+    Padding(
+      padding: const EdgeInsets.all(10),
+
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+
+        child: Row(
+          children: [
+
+            ElevatedButton(
+              onPressed: () {
+                context
+                    .read<TaskCubit>()
+                    .filterByStatus("all");
+              },
+
+              child: const Text("All"),
+            ),
+
+            const SizedBox(width: 8),
+
+            ElevatedButton(
+              onPressed: () {
+                context
+                    .read<TaskCubit>()
+                    .filterByStatus("todo");
+              },
+
+              child: const Text("Todo"),
+            ),
+
+            const SizedBox(width: 8),
+
+            ElevatedButton(
+              onPressed: () {
+                context
+                    .read<TaskCubit>()
+                    .filterByStatus("in_progress");
+              },
+
+              child: const Text("In Progress"),
+            ),
+
+            const SizedBox(width: 8),
+
+            ElevatedButton(
+              onPressed: () {
+                context
+                    .read<TaskCubit>()
+                    .filterByStatus("done");
+              },
+
+              child: const Text("Done"),
+            ),
+          ],
+        ),
+      ),
+    ),
+
+    // CONTENT
+    Expanded(
+      child: BlocConsumer<TaskCubit, TaskState>(
         listener: (context, state) {
           if (state is TaskError) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -257,6 +322,9 @@ class _TaskListPageState extends State<TaskListPage> {
             ),
           );
         },
+      ),
+    ),
+  ],
       ),
 
       // ADD BUTTON

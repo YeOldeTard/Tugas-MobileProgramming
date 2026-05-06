@@ -44,6 +44,28 @@ class TaskCubit extends Cubit<TaskState> {
     }
   }
 
+  Future<void> filterByStatus(String status) async {
+    emit(TaskLoading());
+
+    try {
+
+      // ALL TASK
+      if (status == "all") {
+        final tasks = await repository.getTasks();
+        emit(TaskLoaded(tasks));
+        return;
+      }
+
+      // FILTER STATUS
+      final tasks = await repository.getTasksByStatus(status);
+
+      emit(TaskLoaded(tasks));
+
+    } catch (e) {
+      emit(TaskError("Gagal filter status"));
+    }
+  }
+
   Future<void> addTask(String title, String detail, String priority, String dueDate, String status) async {
     await repository.addTask(
       Task(title: title, description: detail, priority: priority, dueDate: dueDate, status: status),
