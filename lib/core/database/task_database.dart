@@ -19,7 +19,7 @@ class TaskDatabase {
 
     return await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: _createDB,
       onUpgrade: _onUpgrade,
     );
@@ -31,15 +31,18 @@ class TaskDatabase {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         description TEXT,
-        isCompleted INTEGER NOT NULL
+        priority TEXT,
+        dueDate TEXT,
+        status TEXT
       )
     ''');
   }
 
   Future _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    // contoh migration sederhana
     if (oldVersion < 2) {
+      await db.execute('ALTER TABLE tasks ADD COLUMN priority TEXT');
       await db.execute('ALTER TABLE tasks ADD COLUMN dueDate TEXT');
+      await db.execute('ALTER TABLE tasks ADD COLUMN status TEXT');
     }
   }
 

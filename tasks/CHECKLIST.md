@@ -34,18 +34,18 @@
 
 ## Minggu 5 - Local Database sqflite
 
-- [ ] Skema tabel task final.
-- [ ] CRUD database terimplementasi.
-- [ ] Migration dasar tersedia.
-- [ ] Data persisten dan sinkron ke UI.
-- [ ] LP4 selesai (ERD/skema, query utama, bukti persistence).
+- [✅] Skema tabel task final.
+- [✅] CRUD database terimplementasi.
+- [✅] Migration dasar tersedia.
+- [✅] Data persisten dan sinkron ke UI.
+- [✅] LP4 selesai (ERD/skema, query utama, bukti persistence).
 
 ## Minggu 6 - Fitur Produktivitas Task
 
-- [ ] Prioritas, due date, dan status lifecycle dipakai.
-- [ ] Filter status berjalan.
-- [ ] Sort prioritas/due date berjalan.
-- [ ] Quick action ubah status tersedia.
+- [✅] Prioritas, due date, dan status lifecycle dipakai.
+- [✅] Filter status berjalan.
+- [✅] Sort prioritas/due date berjalan.
+- [✅] Quick action ubah status tersedia.
 - [ ] LP5 selesai (skenario pakai, query/filter, evaluasi performa sederhana).
 
 ## Minggu 7 - BYOK Gemini dan Secure Storage
