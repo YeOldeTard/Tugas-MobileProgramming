@@ -46,7 +46,7 @@
 - [✅] Filter status berjalan.
 - [✅] Sort prioritas/due date berjalan.
 - [✅] Quick action ubah status tersedia.
-- [ ] LP5 selesai (skenario pakai, query/filter, evaluasi performa sederhana).
+- [✅] LP5 selesai (skenario pakai, query/filter, evaluasi performa sederhana).
 
 ## Minggu 7 - BYOK Gemini dan Secure Storage
 
