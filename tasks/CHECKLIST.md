@@ -21,16 +21,16 @@
 - [✅] UI list task selesai.
 - [✅] Form tambah task selesai.
 - [✅] Delete task sederhana berjalan.
-- [ ] Flow list-detail-form jelas.
-- [ ] LP2 selesai (flow CRUD UI, struktur widget, kendala/solusi).
+- [✅] Flow list-detail-form jelas.
+- [✅] LP2 selesai (flow CRUD UI, struktur widget, kendala/solusi).
 
 ## Minggu 4 - State Management BLoC
 
-- [ ] Event utama tersedia: `LoadTasks`, `AddTask`, `UpdateTask`, `DeleteTask`.
-- [ ] State utama tersedia: `TaskInitial`, `TaskLoading`, `TaskLoaded`, `TaskError`.
-- [ ] UI terhubung ke BLoC dan reaktif.
-- [ ] Diagram event-state dibuat.
-- [ ] LP3 selesai (diagram, cuplikan BLoC, bukti UI reaktif).
+- [✅] Event utama tersedia: `LoadTasks`, `AddTask`, `UpdateTask`, `DeleteTask`.
+- [✅] State utama tersedia: `TaskInitial`, `TaskLoading`, `TaskLoaded`, `TaskError`.
+- [✅] UI terhubung ke BLoC dan reaktif.
+- [✅] Diagram event-state dibuat.
+- [✅] LP3 selesai (diagram, cuplikan BLoC, bukti UI reaktif).
 
 ## Minggu 5 - Local Database sqflite
 
